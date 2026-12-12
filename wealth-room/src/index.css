@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { -webkit-text-size-adjust: 100%; }
+body { background: #F6F4EE; font-feature-settings: 'tnum' 1, 'cv11' 1; overflow-x: hidden; }
+.num { font-family: 'Plus Jakarta Sans', Manrope, system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+:focus-visible { outline: 2px solid #D5AF62; outline-offset: 2px; }
+
+.wr-skeleton { background: linear-gradient(90deg, #EFEBE1 0%, #F7F4EC 50%, #EFEBE1 100%); background-size: 200% 100%; animation: wr-shimmer 1.3s linear infinite; }
+@keyframes wr-shimmer { to { background-position: -200% 0; } }
+.wr-fade { animation: wr-fade .2s ease-out; }
+@keyframes wr-fade { from { opacity: 0; } }
+.wr-sheet { animation: wr-up .26s cubic-bezier(.2,.8,.2,1); }
+@keyframes wr-up { from { transform: translateY(16px); opacity: 0; } }
+.wr-float { animation: wr-float 3.2s ease-in-out 1; }
+@keyframes wr-float { 50% { transform: translateY(-4px); } }
+.wr-draw-circle { stroke-dasharray: 190; stroke-dashoffset: 190; animation: wr-draw .6s ease-out forwards; transform-origin: center; transform: rotate(-90deg); }
+.wr-draw-check { stroke-dasharray: 40; stroke-dashoffset: 40; animation: wr-draw .35s .45s ease-out forwards; }
+.wr-draw-line { stroke-dasharray: 300; stroke-dashoffset: 300; animation: wr-draw 1.4s .2s ease-out forwards; }
+@keyframes wr-draw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .wr-draw-circle, .wr-draw-check, .wr-draw-line { stroke-dashoffset: 0; }
+}
