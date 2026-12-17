@@ -22,7 +22,7 @@ export interface PriceQuote {
   sell: number;
   buyback: number;
   source: string;
-  mode: 'api' | 'manual' | 'demo';
+  mode: 'api' | 'manual' | 'demo' | 'news';
   fetchedAt: string; // ISO
 }
 

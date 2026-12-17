@@ -45,6 +45,15 @@ Jangan memberi prefix `VITE_` pada variabel ini agar tidak masuk ke bundle front
 
 Rumus: Total Wealth = nilai emas + nilai aset tambahan. Total P/L = Total Wealth − modal dari aset yang sudah bisa dinilai. Aset yang belum bisa dinilai (mis. harga emas produknya belum ada) ditandai dan tidak dihitung.
 
+## Harga Antam dari berita (tanpa API berbayar)
+
+Di halaman **Emas & Logam Mulia**, tombol **Perbarui harga** memanggil `netlify/functions/news-price.mjs`, yang mencari judul berita terbaru ("harga emas antam hari ini", "harga buyback emas antam hari ini") lewat RSS Google News, lalu mengambil angka harga per gram dari judul yang memuatnya. Tidak ada pembaruan otomatis saat halaman dibuka.
+
+- Hasil **selalu ditampilkan untuk dikonfirmasi** (bisa diedit) sebelum disimpan, lengkap dengan daftar berita sumbernya.
+- Hanya judul yang memuat angka yang terbaca; banyak judul tidak memuat angka, jadi kadang hasilnya "tidak ditemukan" dan perlu input manual.
+- Angka yang jauh di luar ±20% dari harga terakhir, angka "rekor/tertinggi", selisih kecil, dan produk lain (Pegadaian, UBS, Galeri 24) diabaikan.
+- Jika `GOLD_PRICE_API_URL` sudah diisi, API dipakai lebih dulu dan berita menjadi cadangan.
+
 ## Batasan yang perlu diketahui
 
 - **Penyimpanan**: data tersimpan di browser perangkat (localStorage), tidak sinkron antar perangkat. Gunakan ekspor JSON di Pengaturan untuk cadangan. Integrasi Supabase + login adalah fase berikutnya; skemanya sudah tersedia.

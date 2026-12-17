@@ -78,7 +78,7 @@ export const actions = {
   },
   addPrice(q: Omit<PriceQuote, 'id'>) {
     const quote: PriceQuote = { ...q, id: uid() };
-    let next: State = { ...state, prices: [...state.prices, quote].slice(-2000), activity: log(state, { kind: 'price', module: 'gold', label: `Harga ${productName(q.product)} diperbarui (${q.mode === 'api' ? 'API' : q.mode === 'manual' ? 'input manual' : 'demo'})` }) };
+    let next: State = { ...state, prices: [...state.prices, quote].slice(-2000), activity: log(state, { kind: 'price', module: 'gold', label: `Harga ${productName(q.product)} diperbarui (${{ api: 'API', manual: 'input manual', demo: 'demo', news: 'berita' }[q.mode]})` }) };
     if (next.alert.enabled && next.alert.product === q.product && q.mode !== 'demo') {
       const r = checkPriceAlert(next.prices, q.product, next.alert.thresholdPct, next.alertHistory.map((h) => h.key));
       if (r?.triggered) {
